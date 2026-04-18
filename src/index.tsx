@@ -24,32 +24,21 @@ const QrCode: VFC<{ value: string }> = ({ value }) => {
     const viewBoxSize = matrix.length + QR_QUIET_ZONE * 2;
 
     return (
-      <div
+      <svg
+        role="img"
+        aria-label="QR code"
+        viewBox={`0 0 ${viewBoxSize} ${viewBoxSize}`}
         style={{
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          gap: "8px",
-          width: "100%",
+          width: "160px",
+          height: "160px",
+          background: "#fff",
+          borderRadius: "4px",
+          maxWidth: "100%",
         }}
       >
-        <svg
-          role="img"
-          aria-label="QR code"
-          viewBox={`0 0 ${viewBoxSize} ${viewBoxSize}`}
-          style={{
-            width: "160px",
-            height: "160px",
-            background: "#fff",
-            borderRadius: "8px",
-            padding: "8px",
-            maxWidth: "100%",
-          }}
-        >
-          <rect width={viewBoxSize} height={viewBoxSize} fill="#fff" />
-          <path d={createQrSvgPath(matrix)} fill="#000" />
-        </svg>
-      </div>
+        <rect width={viewBoxSize} height={viewBoxSize} fill="#fff" />
+        <path d={createQrSvgPath(matrix)} fill="#000" />
+      </svg>
     );
   } catch {
     return <div>QR code unavailable.</div>;

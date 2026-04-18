@@ -1,6 +1,6 @@
 export type QrMatrix = boolean[][];
 
-export const QR_QUIET_ZONE = 4;
+export const QR_QUIET_ZONE = 2;
 
 const VERSION = 4;
 const SIZE = VERSION * 4 + 17;
