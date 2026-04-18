@@ -8,6 +8,7 @@ import {
 } from "decky-frontend-lib";
 import { VFC, useEffect, useState } from "react";
 import { FaFolder } from "react-icons/fa";
+import { QR_QUIET_ZONE, createQrMatrix, createQrSvgPath } from "./qr";
 
 type StatusResult = {
   enabled: boolean;
@@ -15,6 +16,44 @@ type StatusResult = {
   url?: string | null;
   home?: string | null;
   user?: string | null;
+};
+
+const QrCode: VFC<{ value: string }> = ({ value }) => {
+  try {
+    const matrix = createQrMatrix(value);
+    const viewBoxSize = matrix.length + QR_QUIET_ZONE * 2;
+
+    return (
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          gap: "8px",
+          width: "100%",
+        }}
+      >
+        <svg
+          role="img"
+          aria-label="QR code"
+          viewBox={`0 0 ${viewBoxSize} ${viewBoxSize}`}
+          style={{
+            width: "160px",
+            height: "160px",
+            background: "#fff",
+            borderRadius: "8px",
+            padding: "8px",
+            maxWidth: "100%",
+          }}
+        >
+          <rect width={viewBoxSize} height={viewBoxSize} fill="#fff" />
+          <path d={createQrSvgPath(matrix)} fill="#000" />
+        </svg>
+      </div>
+    );
+  } catch {
+    return <div>QR code unavailable.</div>;
+  }
 };
 
 const Content: VFC<{ serverAPI: ServerAPI }> = ({ serverAPI }) => {
@@ -75,6 +114,11 @@ const Content: VFC<{ serverAPI: ServerAPI }> = ({ serverAPI }) => {
             : ""}
         </div>
       </PanelSectionRow>
+      {enabled && serverUrl && (
+        <PanelSectionRow>
+          <QrCode value={serverUrl} />
+        </PanelSectionRow>
+      )}
     </PanelSection>
   );
 };
