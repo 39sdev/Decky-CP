@@ -85,6 +85,10 @@ const Content: VFC<{ serverAPI: ServerAPI }> = ({ serverAPI }) => {
 
   const displayUser = user || "deck";
   const displayHome = homeDir || "/home/deck";
+  const passwordText =
+    enabled && password
+      ? `Password (user '${displayUser}'): ${password}`
+      : "A new 6-character password is generated each time you enable the server.";
 
   return (
     <PanelSection>
@@ -95,28 +99,31 @@ const Content: VFC<{ serverAPI: ServerAPI }> = ({ serverAPI }) => {
           onChange={onToggle}
         />
       </PanelSectionRow>
-      <PanelSectionRow>
-        <div>
-          Enabling will expose your deck's file system via the copyparty fileserver to your Local Network.
-        </div>
-      </PanelSectionRow>
-      <PanelSectionRow>
-        <div>
-          {enabled && password
-            ? `Password (user '${displayUser}'): ${password}`
-            : "A new 6-character password is generated each time you enable the server."}
-        </div>
-      </PanelSectionRow>
-      <PanelSectionRow>
-        <div>
-          {enabled && serverUrl
-            ? `Reachable at: ${serverUrl}`
-            : ""}
-        </div>
-      </PanelSectionRow>
+      {!enabled && (
+        <PanelSectionRow>
+          <div>
+            Enabling will expose your deck's file system via the copyparty fileserver to your Local Network.
+          </div>
+        </PanelSectionRow>
+      )}
+      {!enabled && (
+        <PanelSectionRow>
+          <div>{passwordText}</div>
+        </PanelSectionRow>
+      )}
       {enabled && serverUrl && (
         <PanelSectionRow>
-          <QrCode value={serverUrl} />
+          <div>
+            <div>Reachable at:</div>
+            <QrCode value={serverUrl} />
+            <div>{serverUrl}</div>
+            <div>{passwordText}</div>
+          </div>
+        </PanelSectionRow>
+      )}
+      {enabled && !serverUrl && (
+        <PanelSectionRow>
+          <div>{passwordText}</div>
         </PanelSectionRow>
       )}
     </PanelSection>
