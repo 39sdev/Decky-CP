@@ -56,8 +56,8 @@
   "remote_binary": 
   [
     {
-      "sha256hash":  "e88f0327739c85dcd382048244942c668669cc2dd92db64e1aebf425981f7310",
-      "url":  "https://github.com/9001/copyparty/releases/download/v1.19.21/copyparty-sfx.py",
+      "sha256hash":  "2adc153759cd50f83e0a5ffb4d027122271aa2a52bc0e930a339821fd1cd17d2",
+      "url":  "https://github.com/9001/copyparty/releases/download/v1.20.29/copyparty-sfx.py",
       "name":  "copyparty-sfx.py"
     }
   ]
