@@ -78,7 +78,7 @@ const Content: VFC<{ serverAPI: ServerAPI }> = ({ serverAPI }) => {
                 level="M"
                 marginSize={2}
                 aria-label="QR code"
-                style={{ display: "block", margin: "0 auto", borderRadius: "4px", maxWidth: "100%" }}
+                style={{ display: "block", margin: "2px auto", borderRadius: "4px", maxWidth: "100%" }}
               />
             )}
             {serverUrl && <div>{serverUrl}</div>}
