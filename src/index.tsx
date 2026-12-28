@@ -82,9 +82,9 @@ const Content: VFC<{ serverAPI: ServerAPI }> = ({ serverAPI }) => {
                 value={`${serverUrl}/?pw=${encodeURIComponent(password)}`}
                 size={160}
                 level="M"
-                marginSize={4}
+                marginSize={2}
                 aria-label="QR code"
-                style={{ borderRadius: "4px", maxWidth: "100%" }}
+                style={{ display: "block", margin: "0 auto", borderRadius: "4px", maxWidth: "100%" }}
               />
             )}
             <div>{serverUrl}</div>
