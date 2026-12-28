@@ -47,10 +47,6 @@ const Content: VFC<{ serverAPI: ServerAPI }> = ({ serverAPI }) => {
 
   const displayUser = user || "deck";
   const displayHome = homeDir || "/home/deck";
-  const passwordText =
-    enabled && password
-      ? `Password (user '${displayUser}'): ${password}`
-      : "A new 6-character password is generated each time you enable the server.";
 
   return (
     <PanelSection>
@@ -65,19 +61,17 @@ const Content: VFC<{ serverAPI: ServerAPI }> = ({ serverAPI }) => {
         <PanelSectionRow>
           <div style={{ padding: "8px 16px" }}>
             Enabling will expose your deck's file system via the copyparty fileserver to your Local Network.
+            <div style={{ marginTop: "16px" }}>
+              A new 6-character password is generated each time you enable the server.
+            </div>
           </div>
         </PanelSectionRow>
       )}
-      {!enabled && (
-        <PanelSectionRow>
-          <div style={{ padding: "8px 16px" }}>{passwordText}</div>
-        </PanelSectionRow>
-      )}
-      {enabled && serverUrl && (
+      {enabled && (serverUrl || password) && (
         <PanelSectionRow>
           <div style={{ padding: "8px 16px" }}>
-            <div>Reachable at:</div>
-            {password && (
+            {serverUrl && <div>Reachable at:</div>}
+            {serverUrl && password && (
               <QRCodeSVG
                 value={`${serverUrl}/?pw=${encodeURIComponent(password)}`}
                 size={160}
@@ -87,14 +81,9 @@ const Content: VFC<{ serverAPI: ServerAPI }> = ({ serverAPI }) => {
                 style={{ display: "block", margin: "0 auto", borderRadius: "4px", maxWidth: "100%" }}
               />
             )}
-            <div>{serverUrl}</div>
-            <div>{passwordText}</div>
+            {serverUrl && <div>{serverUrl}</div>}
+            {password && <div>Password (user '{displayUser}'): {password}</div>}
           </div>
-        </PanelSectionRow>
-      )}
-      {enabled && !serverUrl && (
-        <PanelSectionRow>
-          <div>{passwordText}</div>
         </PanelSectionRow>
       )}
     </PanelSection>
