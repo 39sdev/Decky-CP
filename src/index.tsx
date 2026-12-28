@@ -63,19 +63,19 @@ const Content: VFC<{ serverAPI: ServerAPI }> = ({ serverAPI }) => {
       </PanelSectionRow>
       {!enabled && (
         <PanelSectionRow>
-          <div>
+          <div style={{ padding: "8px 16px" }}>
             Enabling will expose your deck's file system via the copyparty fileserver to your Local Network.
           </div>
         </PanelSectionRow>
       )}
       {!enabled && (
         <PanelSectionRow>
-          <div>{passwordText}</div>
+          <div style={{ padding: "8px 16px" }}>{passwordText}</div>
         </PanelSectionRow>
       )}
       {enabled && serverUrl && (
         <PanelSectionRow>
-          <div>
+          <div style={{ padding: "8px 16px" }}>
             <div>Reachable at:</div>
             {password && (
               <QRCodeSVG
